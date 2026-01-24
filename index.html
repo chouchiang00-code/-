@@ -4,19 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>硒养传薪 | 非遗康养数字平台</title>
-    <!-- Tailwind CSS CDN（开发用，生产建议本地安装） -->
+    
+    <!-- Tailwind CSS CDN（开发阶段临时使用，生产建议本地安装） -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 字体引入（国内可替换为本地字体） -->
+    
+    <!-- 中文字体引入（国内访问慢可替换为本地字体） -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- 基础样式配置 -->
     <style>
       body {
         font-family: 'Noto Sans SC', sans-serif;
-        background-color: #F9F7F2; /* Rice Paper */
+        background-color: #F9F7F2; /* 宣纸色 */
         color: #2D2D2D;
+        margin: 0; /* 清除默认边距 */
+        padding: 0;
       }
       h1, h2, h3, h4, h5, h6 {
         font-family: 'Noto Serif SC', serif;
       }
+      /* 隐藏滚动条样式 */
       .scrollbar-hide::-webkit-scrollbar {
           display: none;
       }
@@ -25,15 +32,16 @@
           scrollbar-width: none;
       }
     </style>
-    <!-- Tailwind 配置 -->
+    
+    <!-- Tailwind 自定义主题配置 -->
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              'xi-green': '#2C5F2D', // Selenium Green
-              'xi-wood': '#8B5A2B',   // Wood
-              'xi-red': '#C83C23',    // Tujia Red
+              'xi-green': '#2C5F2D', // 硒养绿
+              'xi-wood': '#8B5A2B',   // 木纹色
+              'xi-red': '#C83C23',    // 土家红
               'xi-dark': '#1F1F1F',
               'xi-light': '#F9F7F2',
               'xi-sand': '#E6E2D3',
@@ -42,7 +50,8 @@
         }
       }
     </script>
-    <!-- Import Map 配置（已修正） -->
+    
+    <!-- Import Map 配置（修复了斜杠/重复键问题，适配ES模块） -->
     <script type="importmap">
     {
       "imports": {
@@ -60,11 +69,11 @@
     </script>
   </head>
   <body>
-    <!-- 🔴 新增：React 挂载的根节点（必须有） -->
+    <!-- 🔴 React 核心挂载节点（必须存在，否则无法渲染） -->
     <div id="root"></div>
 
-    <!-- 🔴 新增：引入 React 入口脚本（假设你的入口文件是 src/main.tsx） -->
-    <!-- 注意：type="module" 必须加，否则无法使用 ES 模块和 importmap -->
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- 🔴 React 入口脚本（关键修正：相对路径 + type="module"） -->
+    <!-- 适配 Vite 开发/构建双环境，避免路径404 -->
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>
