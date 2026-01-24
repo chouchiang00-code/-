@@ -5,11 +5,11 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   return {
-    // 👇 核心新增：根据部署路径设置 base
-    // 如果部署到根目录（推荐），用 base: '/'
-    // 如果部署到 /sanchuang/ 子目录，用 base: '/sanchuang/'
+    // ========== 关键修改点 ==========
+    // 部署到根目录时，base 设为 '/'
     base: '/',
-
+    // ===============================
+    
     server: {
       port: 3000,
       host: '0.0.0.0',
