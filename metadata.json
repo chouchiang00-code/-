@@ -1,0 +1,7 @@
+{
+  "name": "硒养传薪 | Xi Yang Chuan Xin",
+  "description": "A comprehensive digital platform integrating Intangible Cultural Heritage, Wellness, and Digital Creativity.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
