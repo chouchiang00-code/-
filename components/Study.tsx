@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Clock, MapPin, Users, CheckCircle, Calendar, Star, Award, BookOpen, UserCheck, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
-import { AIImage } from './AIImage';
 
 interface TimelineItem {
   time: string;
@@ -17,8 +16,7 @@ interface Course {
   location: string;
   audience: string;
   price: number;
-  image: string; // Deprecated
-  prompt: string;
+  image: string;
   outcomes: string[];
   timeline: TimelineItem[];
 }
@@ -33,11 +31,10 @@ const courses: Course[] = [
     location: "富硒茶园研学营地",
     audience: "企业团建 / 茶文化爱好者",
     price: 368,
-    image: "",
-    prompt: "Students picking tea leaves in a beautiful green tea plantation on a mountain in Enshi, morning light, photorealistic",
+    image: "/images/study/tea-picking.jpg",
     outcomes: ["50g自制恩施玉露干茶", "专属茶礼包装", "茶艺入门体验"],
     timeline: [
-      { time: "09:00", title: "晨露采茶", desc: "背上竹篓，学习“一芽一叶”采摘标准。" },
+      { time: "09:00", title: "晨露采茶", desc: "背上竹篓，学习"一芽一叶"采摘标准。" },
       { time: "11:00", title: "古法蒸青", desc: "体验独有的蒸青工艺，锁住茶叶鲜绿。" },
       { time: "14:00", title: "手工揉捻", desc: "整形揉捻，感受茶叶在指尖的变化。" },
       { time: "15:30", title: "品茗论道", desc: "冲泡自制新茶，学习茶席礼仪。" }
@@ -52,8 +49,7 @@ const courses: Course[] = [
     location: "土家织锦传承基地",
     audience: "设计专业学生 / 手工艺爱好者 (16岁+)",
     price: 1280,
-    image: "",
-    prompt: "Close up of hands working on a traditional wooden loom weaving colorful brocade, workshop setting, cultural heritage",
+    image: "/images/study/weaving.jpg",
     outcomes: ["独立完成一幅织锦作品", "非遗研学结业证书", "大师亲笔签名合影"],
     timeline: [
       { time: "Day 1", title: "纹样与历史", desc: "参观非遗博物馆，解析四十八勾等经典纹样，学习配色原理。" },
@@ -70,8 +66,7 @@ const courses: Course[] = [
     location: "硒养传薪 · 研学工坊",
     audience: "亲子家庭 (儿童 5-12岁)",
     price: 198,
-    image: "",
-    prompt: "Happy children making traditional crafts in a bright classroom, colorful paper and wood, smiling faces",
+    image: "/images/study/kids-craft.jpg",
     outcomes: ["DIY非遗手作玩具", "小小传承人勋章", "亲子研学护照"],
     timeline: [
       { time: "13:30", title: "非遗故事会", desc: "听老师讲土司王的传说，换上民族服饰。" },
@@ -89,7 +84,7 @@ const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
             <div className="flex flex-col lg:flex-row">
                 {/* Image Section */}
                 <div className="lg:w-2/5 relative h-64 lg:h-auto">
-                    <AIImage prompt={course.prompt} aspectRatio="4:3" className="w-full h-full object-cover" />
+                    <img src={course.image} alt={course.title} className="w-full h-full object-cover" />
                     <div className="absolute top-4 left-4 bg-xi-wood text-white text-xs font-bold px-3 py-1.5 rounded-sm tracking-wider shadow-md">
                         {course.tag}
                     </div>
@@ -236,19 +231,19 @@ const Study: React.FC = () => {
            <h2 className="text-3xl font-serif font-bold text-xi-dark text-center mb-12">研学剪影</h2>
            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="relative group overflow-hidden rounded-lg aspect-square">
-                    <AIImage prompt="Student looking focused while painting a mask, close up portrait" aspectRatio="1:1" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <img src="/images/study/painting.jpg" alt="专注时刻" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-bold">专注时刻</div>
                 </div>
                 <div className="relative group overflow-hidden rounded-lg aspect-square">
-                    <AIImage prompt="Little girl pouring tea in traditional ceremony, smiling" aspectRatio="1:1" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <img src="/images/study/tea-ceremony.jpg" alt="小小茶艺师" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-bold">小小茶艺师</div>
                 </div>
                 <div className="relative group overflow-hidden rounded-lg aspect-square">
-                    <AIImage prompt="Finished colorful woven textile piece on a table" aspectRatio="1:1" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <img src="/images/study/textile.jpg" alt="织锦作品" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-bold">织锦作品</div>
                 </div>
                 <div className="relative group overflow-hidden rounded-lg aspect-square">
-                    <AIImage prompt="Group of students holding certificates and smiling together" aspectRatio="1:1" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <img src="/images/study/graduation.jpg" alt="结业合影" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-bold">结业合影</div>
                 </div>
            </div>

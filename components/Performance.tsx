@@ -1,15 +1,13 @@
 import React from 'react';
 import { Ticket, Calendar, MapPin, Clock, Music, Flame, Users, Wine, ShoppingBag, Star, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { AIImage } from './AIImage';
 
 interface Act {
   id: number;
   title: string;
   subtitle: string;
   desc: string;
-  image: string; // Deprecated
-  prompt: string;
+  image: string;
 }
 
 const acts: Act[] = [
@@ -18,40 +16,35 @@ const acts: Act[] = [
     title: "第一幕：混沌·起源",
     subtitle: "The Origin",
     desc: "清江水畔，迷雾缭绕。廪君降世，带领巴人部落在蛮荒中寻找生存的希望。巨型水幕投影重现上古洪荒。",
-    image: "",
-    prompt: "Mythical ancient tribe chief born from the river mist, ethereal atmosphere, cinematic lighting, epic fantasy style"
+    image: "/images/performance/act1.jpg"
   },
   {
     id: 2,
     title: "第二幕：女神·情劫",
     subtitle: "The Goddess",
-    desc: "遭遇盐水女神的阻拦与爱慕。并在“盐”与“硒”的抉择中，演绎一场凄美绝伦的空中威亚双人舞。",
-    image: "",
-    prompt: "Two dancers performing aerial silk dance, one male one female goddess, dramatic lighting, romantic and tragic"
+    desc: "遭遇盐水女神的阻拦与爱慕。并在"盐"与"硒"的抉择中，演绎一场凄美绝伦的空中威亚双人舞。",
+    image: "/images/performance/act2.jpg"
   },
   {
     id: 3,
     title: "第三幕：寻硒·神迹",
     subtitle: "The Discovery",
-    desc: "廪君射日，驱散迷雾。在深山溶洞中发现发光的“硒泉”。激光与全息投影打造奇幻的地下矿宫。",
-    image: "",
-    prompt: "A hero shooting an arrow at the sun in a mystical cave with glowing crystals and water, laser effects, fantasy"
+    desc: "廪君射日，驱散迷雾。在深山溶洞中发现发光的"硒泉"。激光与全息投影打造奇幻的地下矿宫。",
+    image: "/images/performance/act3.jpg"
   },
   {
     id: 4,
     title: "第四幕：共生·繁衍",
     subtitle: "The Symbiosis",
     desc: "巴人定居，种植富硒茶粮。吊脚楼拔地而起，三百名演员还原土家织锦、打糍粑的盛大劳作场景。",
-    image: "",
-    prompt: "Large group of people in traditional clothes working in a village with stilt houses, festive atmosphere, vibrant colors"
+    image: "/images/performance/act4.jpg"
   },
   {
     id: 5,
     title: "第五幕：薪火·狂欢",
     subtitle: "The Celebration",
     desc: "篝火燃起，摆手舞动。全场观众与演员共舞，从历史走回现代，感受非遗的生生不息。",
-    image: "",
-    prompt: "Huge bonfire at night with hundreds of people dancing in circles, sparks flying, joyous celebration"
+    image: "/images/performance/act5.jpg"
   }
 ];
 
@@ -75,9 +68,9 @@ const Performance: React.FC = () => {
        <div className="relative h-screen w-full flex items-center justify-center overflow-hidden">
           {/* Background Video Placeholder */}
           <div className="absolute inset-0 z-0">
-             <AIImage 
-               prompt="Linjun Mythical Figure standing on a cliff overlooking Enshi Grand Canyon Mist, Epic Theatrical Poster style, dark and red theme" 
-               aspectRatio="16:9"
+             <img 
+               src="/images/performance/hero.jpg"
+               alt="Linjun Mythical Figure"
                className="w-full h-full object-cover opacity-60" 
              />
              <div className="absolute inset-0 bg-gradient-to-t from-xi-dark via-xi-dark/50 to-transparent"></div>
@@ -157,7 +150,7 @@ const Performance: React.FC = () => {
                       {/* Image Side */}
                       <div className="md:w-1/2 relative">
                          <div className="absolute inset-0 bg-xi-red/20 transform translate-x-4 translate-y-4 -z-10 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
-                         <AIImage prompt={act.prompt} aspectRatio="4:3" className="w-full shadow-2xl grayscale group-hover:grayscale-0 transition-all duration-700" />
+                         <img src={act.image} alt={act.title} className="w-full shadow-2xl grayscale group-hover:grayscale-0 transition-all duration-700" />
                          <div className="absolute top-0 right-0 bg-black/80 text-white px-4 py-2 font-sans font-bold text-xl">
                             0{act.id}
                          </div>
@@ -289,14 +282,14 @@ const Performance: React.FC = () => {
              </div>
              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {[
-                   { name: "白虎图腾项链", price: 128, prompt: "Silver necklace with white tiger totem pendant, intricate detail, jewelry photography" },
-                   { name: "西兰卡普披肩", price: 368, prompt: "Xilankapu shawl drape on mannequin, colorful pattern, textile detail" },
-                   { name: "摔碗酒纪念陶碗", price: 45, prompt: "Rustic ceramic bowl for wine drinking, traditional style, on wooden table" },
-                   { name: "廪君Q版手办", price: 88, prompt: "Cute chibi figure of Linjun ancient warrior, toy style" },
+                   { name: "白虎图腾项链", price: 128, image: "/images/performance/necklace.jpg" },
+                   { name: "西兰卡普披肩", price: 368, image: "/images/performance/shawl.jpg" },
+                   { name: "摔碗酒纪念陶碗", price: 45, image: "/images/performance/bowl.jpg" },
+                   { name: "廪君Q版手办", price: 88, image: "/images/performance/figurine.jpg" },
                 ].map((item, idx) => (
                    <div key={idx} className="group cursor-pointer" onClick={() => handleBookTicket(item.name, item.price)}>
                       <div className="overflow-hidden rounded-md mb-3 bg-white/5 relative h-48">
-                         <AIImage prompt={item.prompt} aspectRatio="1:1" className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"/>
+                         <img src={item.image} alt={item.name} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"/>
                       </div>
                       <h4 className="text-gray-200 font-sans text-sm">{item.name}</h4>
                       <p className="text-xi-red font-bold mt-1">¥{item.price}</p>

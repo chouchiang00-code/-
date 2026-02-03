@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { generateWellnessAdvice, generateThinkingResponse } from '../services/geminiService';
 import { Sparkles, ArrowRight, Activity, Coffee, Mountain, ShieldCheck, Droplets, Utensils, Check, Brain, HeartPulse, User, ToggleLeft, ToggleRight } from 'lucide-react';
-import { AIImage } from './AIImage';
 
 interface Package {
   title: string;
@@ -83,11 +82,10 @@ const Wellness: React.FC = () => {
             
             {/* 1. Hero Section */}
             <div className="relative h-[50vh] bg-xi-green overflow-hidden">
-                <AIImage 
-                  prompt="Selenium rich natural hot spring in a lush green forest in Enshi, steam rising, peaceful healing atmosphere, soft lighting" 
-                  aspectRatio="16:9"
+                <img 
+                  src="/images/wellness/hero.jpg"
+                  alt="Wellness Hero"
                   className="w-full h-full object-cover opacity-60" 
-                  alt="Wellness Hero" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-xi-green/90 to-transparent flex items-center">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -101,7 +99,7 @@ const Wellness: React.FC = () => {
                             </h1>
                             <p className="text-lg md:text-xl text-white/90 font-light leading-relaxed">
                                 依托全球罕见的独立硒矿床资源，融合土家中医智慧。<br/>
-                                为您提供“外治内养”的全龄段生命疗愈方案。
+                                为您提供"外治内养"的全龄段生命疗愈方案。
                             </p>
                         </div>
                     </div>
@@ -112,7 +110,7 @@ const Wellness: React.FC = () => {
             <div className="bg-white py-16 border-b border-gray-100">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                      <div className="text-center mb-12">
-                        <h2 className="text-3xl font-serif font-bold text-xi-dark mb-4">为什么是“硒”？</h2>
+                        <h2 className="text-3xl font-serif font-bold text-xi-dark mb-4">为什么是"硒"？</h2>
                         <p className="text-gray-500 text-lg">生命之火 · 抗癌之王 · 长寿元素</p>
                      </div>
                      <div className="grid md:grid-cols-3 gap-8">
@@ -121,7 +119,7 @@ const Wellness: React.FC = () => {
                                 <ShieldCheck size={32}/>
                             </div>
                             <h3 className="text-xl font-bold text-gray-900 mb-2">增强免疫力</h3>
-                            <p className="text-gray-600 leading-relaxed">硒是人体免疫系统的重要“催化剂”，帮助中老年人构建身体防护墙。</p>
+                            <p className="text-gray-600 leading-relaxed">硒是人体免疫系统的重要"催化剂"，帮助中老年人构建身体防护墙。</p>
                         </div>
                         <div className="flex flex-col items-center text-center p-6 bg-gray-50 rounded-xl">
                             <div className="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-4">
@@ -178,17 +176,15 @@ const Wellness: React.FC = () => {
                     </div>
                     <div className="md:w-1/2">
                         <div className="grid grid-cols-2 gap-4">
-                            <AIImage 
-                              prompt="Close up detail of a natural selenium rich hot spring pool water, ripples, steam" 
-                              aspectRatio="4:3"
+                            <img 
+                              src="/images/wellness/spring.jpg"
+                              alt="Spring"
                               className="rounded-2xl shadow-lg w-full h-64 object-cover transform translate-y-8" 
-                              alt="Spring" 
                             />
-                            <AIImage 
-                              prompt="Person meditating in a quiet bamboo forest near Enshi, peaceful, back view, zen" 
-                              aspectRatio="4:3"
+                            <img 
+                              src="/images/wellness/meditation.jpg"
+                              alt="Meditation"
                               className="rounded-2xl shadow-lg w-full h-64 object-cover" 
-                              alt="Meditation" 
                             />
                         </div>
                     </div>
@@ -207,11 +203,10 @@ const Wellness: React.FC = () => {
                         {/* Card 1: TCM */}
                         <div className="bg-white rounded-2xl p-8 shadow-sm border border-xi-sand hover:shadow-xl transition-shadow flex flex-col md:flex-row gap-6">
                             <div className="w-full md:w-1/3">
-                                <AIImage 
-                                  prompt="Traditional Chinese medicine therapy scene, acupuncture or moxibustion, warm lighting, professional" 
-                                  aspectRatio="3:4"
+                                <img 
+                                  src="/images/wellness/tcm.jpg"
+                                  alt="TCM"
                                   className="w-full h-48 object-cover rounded-lg" 
-                                  alt="TCM" 
                                 />
                             </div>
                             <div className="flex-1">
@@ -220,7 +215,7 @@ const Wellness: React.FC = () => {
                                     <h3 className="text-2xl font-serif font-bold text-xi-dark">中医硒疗</h3>
                                 </div>
                                 <p className="text-gray-600 mb-4 leading-relaxed">
-                                    特聘老中医坐诊，提供“富硒艾灸”、“雷火神针”等非遗疗法。
+                                    特聘老中医坐诊，提供"富硒艾灸"、"雷火神针"等非遗疗法。
                                     通过经络传导，将热能与药物渗透至脏腑，特别适合风湿关节痛与体寒人群。
                                 </p>
                                 <ul className="text-sm text-gray-500 space-y-2">
@@ -233,11 +228,10 @@ const Wellness: React.FC = () => {
                          {/* Card 2: Diet */}
                          <div className="bg-white rounded-2xl p-8 shadow-sm border border-xi-sand hover:shadow-xl transition-shadow flex flex-col md:flex-row gap-6">
                             <div className="w-full md:w-1/3">
-                                <AIImage 
-                                  prompt="Healthy selenium rich meal set, small potatoes, fish, vegetables, wooden tray, appetizing food photography" 
-                                  aspectRatio="3:4"
+                                <img 
+                                  src="/images/wellness/diet.jpg"
+                                  alt="Diet"
                                   className="w-full h-48 object-cover rounded-lg" 
-                                  alt="Diet" 
                                 />
                             </div>
                             <div className="flex-1">
@@ -247,7 +241,7 @@ const Wellness: React.FC = () => {
                                 </div>
                                 <p className="text-gray-600 mb-4 leading-relaxed">
                                     食材均采自基地自有富硒农场。小土豆、冷水鱼、高山蔬菜... 
-                                    顺应节气，烹饪“低油、低盐、高营养”的养生餐，吃出健康。
+                                    顺应节气，烹饪"低油、低盐、高营养"的养生餐，吃出健康。
                                 </p>
                                 <ul className="text-sm text-gray-500 space-y-2">
                                     <li className="flex items-center"><Check size={14} className="mr-2 text-xi-green"/> 每日营养指标公示</li>
@@ -346,6 +340,10 @@ const Wellness: React.FC = () => {
                             </button>
                         </div>
                     </div>
+
+                    <p className="mt-6 text-xs text-gray-500">
+                        由 Google Gemini {thinkingMode ? '3 Pro' : 'Flash Lite'} 提供支持 · 仅供参考，不作为医疗诊断依据
+                    </p>
                 </div>
             </section>
 
